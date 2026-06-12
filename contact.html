@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | 田中桃園</title>
+  <meta name="description" content="田中桃園へのお問い合わせ。贈答用の発送のご相談・ご注文はお電話（0553-00-0000）がおすすめです。お問い合わせフォームもご用意しています。">
+
+  <link rel="canonical" href="https://example.github.io/momoen-sample/contact.html">
+  <meta name="theme-color" content="#F2A3AB">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="田中桃園">
+  <meta property="og:title" content="お問い合わせ | 田中桃園">
+  <meta property="og:description" content="贈答発送のご相談・ご注文はお電話がおすすめ。お問い合わせフォームもご用意しています。">
+  <meta property="og:url" content="https://example.github.io/momoen-sample/contact.html">
+  <meta property="og:image" content="https://example.github.io/momoen-sample/images/ogp.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">本文へスキップ</a>
+
+  <!-- @parts: header -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="田中桃園 トップへ">
+        <span class="logo-mark" aria-hidden="true">🍑</span>
+        田中桃園
+        <span>TANAKA TOEN ／ 山梨・笛吹市一宮町</span>
+      </a>
+      <nav aria-label="メインメニュー">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle-cb">
+        <label for="nav-toggle" class="nav-toggle" aria-label="メニューを開閉する">
+          <span></span><span></span><span></span>
+        </label>
+        <ul>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="momo.html">桃と品種</a></li>
+          <li><a href="about.html">園について</a></li>
+          <li><a href="access.html">直売所・アクセス</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <div class="page-hero">
+    <h1>お問い合わせ</h1>
+    <p>贈答発送のご相談・ご注文は、お電話がいちばん確実です</p>
+  </div>
+
+  <!-- 電話CTA（電話推奨） -->
+  <section class="bg-white">
+    <div class="section-inner narrow">
+      <h2 class="section-title">お電話でのお問い合わせ</h2>
+      <p class="section-subtitle">By Phone</p>
+      <div class="phone-cta">
+        <p style="color:var(--text-light);font-size:0.92rem;">贈答用の発送・在庫・ご来園のご相談は、お電話がおすすめです</p>
+        <a class="tel-big" href="tel:0553000000">0553-00-0000</a>
+        <p style="color:var(--text-light);font-size:0.88rem;">
+          受付：9:00〜16:00（シーズン中）<br>
+          ※シーズン外・繁忙時はつながりにくい場合があります
+        </p>
+        <p style="margin-top:18px;">
+          <a class="btn" href="tel:0553000000">📞 電話をかける</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせフォーム（見た目のみ） -->
+  <section class="bg-peach">
+    <div class="section-inner" style="max-width:640px;">
+      <h2 class="section-title">フォームでのお問い合わせ</h2>
+      <p class="section-subtitle">Contact Form</p>
+
+      <div class="info-card" style="max-width:none;">
+        <p style="font-size:0.9rem;color:var(--text-light);margin-bottom:24px;line-height:1.85;">
+          贈答用発送のご相談・ご注文、その他のお問い合わせはこちらからどうぞ。
+          通常2〜3日以内にご返信します（シーズン中は前後する場合があります）。
+        </p>
+
+        <!--
+          ============================================================
+          ▼ 送信機能は後日実装します（現状は見た目のみのダミーフォーム）。
+            実装時の選択肢：
+              ・Formspree / Google フォーム埋め込み 等の外部サービス
+              ・サーバーサイド（PHP mail 等）
+            JS による送信抑止（誤送信防止）を入れてあります。
+          ============================================================
+        -->
+        <form onsubmit="alert('このフォームはサンプルのため、まだ送信はできません。お問い合わせはお電話（0553-00-0000）をご利用ください。'); return false;">
+          <div class="form-group">
+            <label for="f-name">お名前<span class="required">*必須</span></label>
+            <input type="text" id="f-name" name="name" placeholder="桃園 花子" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="f-email">メールアドレス<span class="required">*必須</span></label>
+            <input type="email" id="f-email" name="email" placeholder="example@email.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="f-tel">電話番号</label>
+            <input type="tel" id="f-tel" name="tel" placeholder="090-0000-0000" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="f-type">お問い合わせ種別<span class="required">*必須</span></label>
+            <select id="f-type" name="type" required>
+              <option value="">選択してください</option>
+              <option>贈答用の発送について</option>
+              <option>直売所・在庫について</option>
+              <option>桃の品種・食べ頃について</option>
+              <option>その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-message">お問い合わせ内容<span class="required">*必須</span></label>
+            <textarea id="f-message" name="message" placeholder="ご質問・ご要望をご記入ください。発送のご相談は、お届け先・ご希望時期・数量などをご記入いただくとスムーズです。" required></textarea>
+          </div>
+
+          <div class="notice-box" style="font-size:0.85rem;margin:0 0 22px;">
+            <strong>送信について</strong>
+            こちらはサンプルサイトのため、フォーム送信は実装されていません（本番では外部フォーム等を接続します）。お急ぎの場合はお電話をご利用ください。
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;padding:16px;">送信する（サンプル）</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- @parts: footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <p class="footer-logo">🍑 田中桃園</p>
+          <p>
+            〒405-0000<br>
+            山梨県笛吹市一宮町1-2-3<br>
+            TEL: <a href="tel:0553000000" style="color:#fff;">0553-00-0000</a><br>
+            営業: 9:00〜16:00（6月下旬〜8月中旬・売り切れ次第終了）
+          </p>
+        </div>
+        <div class="footer-nav">
+          <h4>メニュー</h4>
+          <ul>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="momo.html">桃と品種</a></li>
+            <li><a href="about.html">園について</a></li>
+            <li><a href="access.html">直売所・アクセス</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav">
+          <h4>ご利用案内</h4>
+          <ul>
+            <li><a href="momo.html">品種リレー カレンダー</a></li>
+            <li><a href="access.html">直売所の場所・駐車場</a></li>
+            <li><a href="access.html">贈答用の発送について</a></li>
+            <li><a href="contact.html">お電話・お問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-sample">※このサイトは <strong>山梨HPかけこみ寺</strong> の制作サンプルです（架空の農園です）。</p>
+      <div class="footer-bottom">
+        <p>&copy; 2026 田中桃園（制作サンプル）. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- @parts: phone-bar -->
+  <nav class="phone-bar" aria-label="電話・地図">
+    <a class="pb-tel" href="tel:0553000000"><span class="pb-icon" aria-hidden="true">📞</span>電話する</a>
+    <a class="pb-map" href="https://www.google.com/maps/search/?api=1&query=山梨県笛吹市一宮町1-2-3" target="_blank" rel="noopener"><span class="pb-icon" aria-hidden="true">📍</span>地図を見る</a>
+  </nav>
+
+</body>
+</html>

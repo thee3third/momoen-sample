@@ -1,0 +1,569 @@
+/* =========================================================
+   田中桃園（たなかとうえん）共通スタイル
+   山梨HPかけこみ寺 制作サンプル
+   - 素のCSS 1ファイル。色・余白は :root のCSS変数に集約。
+   - 別案件への流用時は、まず下の :root だけ差し替えれば8割整います。
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap');
+
+:root {
+  /* --- ブランドカラー（昼の世界：生成り・白ベース＋桃色＋葉の緑） --- */
+  --peach:        #F2A3AB;  /* 基準の桃色 */
+  --peach-deep:   #D9737E;  /* 桃色の濃いめ（文字・ボタンhover） */
+  --peach-pale:   #FCEEF0;  /* 桃色のごく淡い面（背景帯） */
+  --leaf:         #6FA368;  /* 葉の緑（アクセント） */
+  --leaf-pale:    #EFF5EC;  /* 緑の淡い面（背景帯） */
+  --cream:        #FBF7F1;  /* 生成りベース */
+  --white:        #FFFFFF;
+  --ink:          #4A3F3A;  /* 見出し・濃い文字（やわらかい茶） */
+  --text:         #463F3B;  /* 本文 */
+  --text-light:   #7A7068;  /* 補足文字 */
+  --border:       #ECE2D8;  /* 罫線 */
+  --shadow:       0 2px 14px rgba(120, 80, 70, 0.08);
+  --shadow-hover: 0 12px 30px rgba(217, 115, 126, 0.18);
+  --radius:       10px;
+
+  /* --- レイアウト --- */
+  --maxw:         1040px;
+  --maxw-narrow:  760px;
+  --header-h:     64px;
+  --phonebar-h:   60px;  /* スマホ固定電話バーの高さ */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--peach-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.85;
+  font-size: 16px;
+  /* スマホ固定電話バーに本文が隠れないよう下に余白（バーがある幅でのみ効かせる） */
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--peach-deep); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 本文へスキップ（キーボード／スクリーンリーダー用） */
+.skip-link {
+  position: absolute;
+  left: 16px; top: -52px;
+  z-index: 300;
+  background: var(--peach-deep);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-size: 0.85rem; font-weight: 700;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; text-decoration: none; }
+
+/* =========================================================
+   @parts: header  ヘッダー＋ハンバーガーナビ
+   ========================================================= */
+header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(1.1) blur(4px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--header-h);
+}
+.logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.18rem; font-weight: 700;
+  color: var(--ink); line-height: 1.25;
+  display: flex; align-items: center; gap: 8px;
+}
+.logo .logo-mark { font-size: 1.3rem; }
+.logo span {
+  display: block;
+  font-size: 0.66rem; font-weight: 400;
+  color: var(--text-light); letter-spacing: 0.08em;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+nav ul { list-style: none; display: flex; gap: 26px; }
+nav a {
+  font-size: 0.9rem; color: var(--text);
+  font-weight: 500; transition: color 0.2s;
+}
+nav a:hover, nav a.active { color: var(--peach-deep); text-decoration: none; }
+
+.nav-toggle-cb { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.nav-toggle {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; cursor: pointer;
+}
+.nav-toggle span {
+  display: block; width: 24px; height: 2px;
+  background: var(--ink); border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.nav-toggle-cb:focus-visible + .nav-toggle {
+  outline: 3px solid var(--peach-deep); outline-offset: 2px; border-radius: var(--radius);
+}
+
+/* =========================================================
+   @parts: sales-status  本日の販売状況枠（更新デモ部品）
+   居酒屋サンプルの「本日のタップ」に相当。
+   ▼ シーズン中／シーズン外で .is-open / .is-closed を付け替える。
+   ========================================================= */
+.sales-status {
+  max-width: var(--maxw);
+  margin: 20px auto 0;
+  padding: 0 24px;
+}
+.sales-status__inner {
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--white);
+}
+.sales-status__badge {
+  flex-shrink: 0;
+  font-weight: 700; font-size: 0.78rem;
+  color: var(--white);
+  padding: 6px 14px; border-radius: 20px;
+  letter-spacing: 0.04em; white-space: nowrap;
+}
+.sales-status__body { line-height: 1.7; }
+.sales-status__title {
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 700; font-size: 1.05rem;
+  color: var(--ink); margin-bottom: 2px;
+}
+.sales-status__title .dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 8px; vertical-align: middle;
+}
+.sales-status__note { font-size: 0.9rem; color: var(--text-light); }
+
+/* シーズン中（販売あり） */
+.sales-status.is-open .sales-status__inner {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--leaf-pale) 100%);
+  border-color: #CFE3C8;
+}
+.sales-status.is-open .sales-status__badge { background: var(--leaf); }
+.sales-status.is-open .dot { background: var(--leaf); box-shadow: 0 0 0 4px rgba(111,163,104,0.18); }
+
+/* シーズン中だが本日売り切れ */
+.sales-status.is-soldout .sales-status__inner {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--peach-pale) 100%);
+  border-color: #F3D3D8;
+}
+.sales-status.is-soldout .sales-status__badge { background: var(--peach-deep); }
+.sales-status.is-soldout .dot { background: var(--peach-deep); }
+
+/* シーズン外（休業） */
+.sales-status.is-closed .sales-status__inner {
+  background: var(--cream);
+  border-color: var(--border);
+}
+.sales-status.is-closed .sales-status__badge { background: var(--text-light); }
+.sales-status.is-closed .dot { background: var(--text-light); }
+
+/* =========================================================
+   @parts: hero  ファーストビュー（桃の写真ドン）
+   ========================================================= */
+.hero { padding: 16px 24px 0; }
+.hero-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.hero-photo {
+  /* 実写の桃に差し替える想定のプレースホルダー（@parts: photo-placeholder と同思想） */
+  min-height: 440px;
+  background:
+    radial-gradient(circle at 28% 32%, rgba(255,255,255,0.55), transparent 42%),
+    linear-gradient(150deg, #FBD3D8 0%, #F2A3AB 46%, #E98C9A 100%);
+  display: flex; align-items: flex-end;
+  position: relative;
+}
+.hero-photo::after {
+  /* 文字の可読性を上げる下方向の薄いグラデ */
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(74,63,58,0.45) 100%);
+}
+.hero-photo .ph-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+}
+.hero-copy {
+  position: relative; z-index: 2;
+  padding: 32px 28px;
+  color: var(--white);
+}
+.hero-label {
+  display: inline-block;
+  background: var(--white); color: var(--peach-deep);
+  font-size: 0.78rem; font-weight: 700;
+  padding: 4px 16px; border-radius: 20px;
+  margin-bottom: 14px; letter-spacing: 0.08em;
+}
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2.1rem; line-height: 1.45;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 8px rgba(74,63,58,0.45);
+}
+.hero-copy p {
+  font-size: 0.98rem; line-height: 1.85;
+  text-shadow: 0 1px 4px rgba(74,63,58,0.5);
+  margin-bottom: 22px; max-width: 560px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* =========================================================
+   ボタン
+   ========================================================= */
+.btn {
+  display: inline-block;
+  background: var(--peach-deep); color: var(--white);
+  font-weight: 700; padding: 14px 32px;
+  border-radius: 40px; font-size: 0.95rem;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  border: none; cursor: pointer; text-align: center;
+}
+.btn:hover { background: #C45D69; text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn-outline {
+  background: var(--white); border: 2px solid var(--peach); color: var(--peach-deep);
+}
+.btn-outline:hover { background: var(--peach-pale); }
+.btn-leaf { background: var(--leaf); }
+.btn-leaf:hover { background: #5C8C55; }
+
+/* =========================================================
+   セクション共通
+   ========================================================= */
+section { padding: 76px 24px; }
+.section-inner { max-width: var(--maxw); margin: 0 auto; }
+.section-inner.narrow { max-width: var(--maxw-narrow); }
+.bg-white { background: var(--white); }
+.bg-cream { background: var(--cream); }
+.bg-peach { background: var(--peach-pale); }
+.bg-leaf  { background: var(--leaf-pale); }
+
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.75rem; color: var(--ink);
+  text-align: center; margin-bottom: 8px; font-weight: 700;
+}
+.section-title::after {
+  content: ''; display: block;
+  width: 46px; height: 3px; margin: 16px auto 0;
+  background: var(--leaf); border-radius: 2px;
+}
+.section-subtitle {
+  text-align: center; color: var(--leaf);
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 44px;
+}
+.lead { text-align: center; line-height: 2; margin-bottom: 40px; color: var(--text); }
+.text-center { text-align: center; }
+.more-link { display: inline-block; margin-top: 28px; }
+
+/* =========================================================
+   @parts: photo-placeholder  ラベル付きダミー写真
+   実画像差し替え時は <div class="ph"> を <img> に置換するだけ。
+   ========================================================= */
+.ph {
+  background:
+    repeating-linear-gradient(45deg, rgba(217,115,126,0.05) 0 12px, transparent 12px 24px),
+    linear-gradient(135deg, var(--peach-pale), var(--leaf-pale));
+  border: 1px dashed #E2B7BD;
+  border-radius: var(--radius);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; min-height: 180px; padding: 16px; text-align: center;
+  color: var(--peach-deep);
+}
+.ph .ph-icon { font-size: 2.2rem; line-height: 1; }
+.ph .ph-label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.ph .ph-sub { font-size: 0.72rem; color: var(--text-light); }
+/* 写真であることを示す小さなタグ（ヒーロー等の重ね用） */
+.ph-tag {
+  display: inline-block;
+  background: rgba(74,63,58,0.6); color: #fff;
+  font-size: 0.68rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 6px; letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   @parts: variety-calendar  シーズンカレンダー（品種リレー表）★新部品
+   ========================================================= */
+.variety-calendar {
+  width: 100%; border-collapse: collapse;
+  background: var(--white); box-shadow: var(--shadow);
+  border-radius: var(--radius); overflow: hidden;
+  font-size: 0.95rem;
+}
+.variety-calendar caption {
+  caption-side: bottom; text-align: left;
+  font-size: 0.82rem; color: var(--text-light); padding: 12px 4px 0;
+}
+.variety-calendar th, .variety-calendar td {
+  padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+}
+.variety-calendar thead th {
+  background: var(--leaf); color: var(--white);
+  font-weight: 700; white-space: nowrap; border-bottom: none;
+}
+.variety-calendar tbody tr:last-child th,
+.variety-calendar tbody tr:last-child td { border-bottom: none; }
+.variety-calendar .v-name { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.variety-calendar .v-period { color: var(--peach-deep); font-weight: 700; white-space: nowrap; }
+/* 品種リレーの帯（視覚的なガント風） */
+.relay-bar {
+  height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, var(--peach) 0%, var(--peach-deep) 100%);
+  position: relative;
+}
+.relay-track {
+  background: var(--peach-pale); border-radius: 7px; height: 14px; position: relative; min-width: 120px;
+}
+.relay-track .relay-bar { position: absolute; top: 0; }
+
+/* =========================================================
+   カードグリッド
+   ========================================================= */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.card-img { height: 190px; overflow: hidden; }
+.card-img .ph { height: 100%; border-radius: 0; border: none; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.card:hover .card-img img { transform: scale(1.05); }
+.card-body { padding: 20px; }
+.card-body h3 { font-size: 1.08rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; font-family: 'Shippori Mincho', serif; }
+.card-body .meta { font-size: 0.78rem; font-weight: 700; color: var(--peach-deep); margin-bottom: 6px; }
+.card-body p { font-size: 0.9rem; color: var(--text-light); line-height: 1.75; }
+
+/* =========================================================
+   @parts: info-card  営業情報カード
+   ========================================================= */
+.info-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 28px; max-width: 560px; margin: 0 auto;
+}
+.info-card h3 {
+  font-family: 'Shippori Mincho', serif; color: var(--ink);
+  font-size: 1.15rem; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* テーブル（汎用情報表） */
+.info-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.info-table th, .info-table td { padding: 13px 18px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.info-table th { background: var(--peach-pale); color: var(--ink); font-weight: 700; width: 32%; white-space: nowrap; }
+
+/* =========================================================
+   @parts: news-list  お知らせリスト
+   ========================================================= */
+.news-list { list-style: none; max-width: var(--maxw-narrow); margin: 0 auto; }
+.news-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;
+}
+.news-list li:last-child { border-bottom: none; }
+.news-date { color: var(--text-light); font-size: 0.85rem; white-space: nowrap; padding-top: 2px; }
+.news-tag {
+  background: var(--leaf-pale); color: var(--leaf);
+  font-size: 0.74rem; font-weight: 700; padding: 2px 10px;
+  border-radius: 12px; white-space: nowrap;
+}
+
+/* =========================================================
+   注意書きボックス
+   ========================================================= */
+.notice-box {
+  background: var(--peach-pale); border-left: 4px solid var(--peach);
+  border-radius: var(--radius); padding: 20px 24px;
+  font-size: 0.92rem; color: var(--ink); margin: 28px 0;
+}
+.notice-box strong { display: block; margin-bottom: 6px; font-size: 1rem; }
+
+/* チェックリスト */
+.checklist { list-style: none; display: grid; gap: 12px; }
+.checklist li { display: flex; gap: 12px; font-size: 0.95rem; color: var(--text); }
+.checklist li::before { content: '✓'; color: var(--leaf); font-weight: 700; }
+
+/* =========================================================
+   @parts: access-section  アクセス（地図iframe含む）
+   ========================================================= */
+.map-frame {
+  width: 100%; border: 0; border-radius: var(--radius);
+  box-shadow: var(--shadow); display: block;
+}
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.route-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+}
+.route-card h3 { color: var(--ink); font-size: 1rem; margin-bottom: 10px; }
+.route-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.8; }
+
+/* =========================================================
+   ギャラリー（園の風景）
+   ========================================================= */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.gallery .ph { min-height: 160px; }
+
+/* =========================================================
+   フォーム
+   ========================================================= */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--ink); }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: 'Noto Sans JP', sans-serif; font-size: 0.95rem;
+  background: var(--white); color: var(--text); transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--peach-deep); }
+.form-group textarea { min-height: 140px; resize: vertical; }
+.required { color: var(--peach-deep); margin-left: 4px; font-size: 0.8rem; }
+
+/* 電話CTAブロック（contact） */
+.phone-cta {
+  background: linear-gradient(180deg, var(--white) 0%, var(--peach-pale) 100%);
+  border: 1px solid #F3D3D8; border-radius: var(--radius);
+  padding: 32px; text-align: center; box-shadow: var(--shadow);
+}
+.phone-cta .tel-big {
+  font-family: 'Shippori Mincho', serif; font-weight: 700;
+  font-size: 2rem; color: var(--peach-deep);
+  display: inline-block; margin: 8px 0; letter-spacing: 0.02em;
+}
+.phone-cta .tel-big:hover { text-decoration: none; }
+
+/* =========================================================
+   @parts: phone-bar  スマホ固定電話バー（[電話する][地図を見る]）
+   居酒屋サンプルと同部品。768px以下でのみ表示。
+   ========================================================= */
+.phone-bar { display: none; }
+.phone-bar a {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: var(--phonebar-h); font-weight: 700; font-size: 0.95rem; color: var(--white);
+}
+.phone-bar a:hover { text-decoration: none; }
+.phone-bar .pb-tel { background: var(--peach-deep); }
+.phone-bar .pb-map { background: var(--leaf); }
+.phone-bar .pb-icon { font-size: 1.1rem; }
+
+/* =========================================================
+   @parts: footer  フッター（※サンプル注記を必ず含む）
+   ========================================================= */
+footer { background: var(--ink); color: rgba(255,255,255,0.78); padding: 48px 24px 28px; }
+.footer-inner { max-width: var(--maxw); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+.footer-logo { font-family: 'Shippori Mincho', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 10px; }
+.footer-top p { font-size: 0.85rem; line-height: 1.9; }
+.footer-nav h4 { color: var(--white); font-size: 0.85rem; margin-bottom: 12px; letter-spacing: 0.05em; }
+.footer-nav ul { list-style: none; }
+.footer-nav li { margin-bottom: 8px; }
+.footer-nav a { color: rgba(255,255,255,0.68); font-size: 0.85rem; transition: color 0.2s; }
+.footer-nav a:hover { color: var(--white); text-decoration: none; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.16); padding-top: 20px; text-align: center; font-size: 0.8rem; }
+.footer-sample {
+  background: rgba(242,163,171,0.16); border: 1px solid rgba(242,163,171,0.4);
+  color: #FAD7DC; border-radius: var(--radius);
+  padding: 12px 18px; font-size: 0.82rem; text-align: center; margin-bottom: 24px; line-height: 1.7;
+}
+
+/* =========================================================
+   ページヒーロー（サブページ用）
+   ========================================================= */
+.page-hero {
+  background: linear-gradient(135deg, var(--peach-pale) 0%, var(--leaf-pale) 100%);
+  padding: 48px 24px; text-align: center;
+}
+.page-hero h1 { font-family: 'Shippori Mincho', serif; font-size: 2rem; color: var(--ink); margin-bottom: 8px; }
+.page-hero p { color: var(--text-light); font-size: 0.95rem; }
+
+/* 404 */
+.notfound { text-align: center; padding: 100px 24px; }
+.notfound .big { font-family: 'Shippori Mincho', serif; font-size: 5rem; color: var(--peach); line-height: 1; }
+.notfound h1 { font-family: 'Shippori Mincho', serif; color: var(--ink); margin: 12px 0 8px; }
+.notfound p { color: var(--text-light); margin-bottom: 28px; }
+
+/* =========================================================
+   レスポンシブ（375 / 768 / 1200 基準）
+   ========================================================= */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.6rem; }
+  .section-title { font-size: 1.4rem; }
+  .footer-top { grid-template-columns: 1fr; gap: 24px; }
+  .info-table th { width: 38%; }
+  .split { grid-template-columns: 1fr; }
+
+  /* スマホでは固定電話バー分の余白を本文下に確保 */
+  body { padding-bottom: var(--phonebar-h); }
+
+  /* --- 固定電話バー表示 --- */
+  .phone-bar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+    box-shadow: 0 -2px 12px rgba(74,63,58,0.18);
+  }
+
+  /* --- ハンバーガーメニュー --- */
+  .nav-toggle { display: flex; }
+  nav ul {
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--white);
+    border-top: 1px solid var(--border); box-shadow: var(--shadow);
+    max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+  }
+  .nav-toggle-cb:checked ~ ul { max-height: 380px; }
+  nav ul li { border-bottom: 1px solid var(--border); }
+  nav ul li:last-child { border-bottom: none; }
+  nav ul li a { display: block; padding: 15px 24px; font-size: 0.95rem; }
+  .nav-toggle-cb:checked + .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle-cb:checked + .nav-toggle span:nth-child(2) { opacity: 0; }
+  .nav-toggle-cb:checked + .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+@media (max-width: 480px) {
+  .header-inner { padding: 0 16px; }
+  section { padding: 52px 16px; }
+  .hero { padding: 12px 16px 0; }
+  .hero-photo { min-height: 360px; }
+  .logo { font-size: 1.02rem; }
+  .logo span { font-size: 0.6rem; }
+  .sales-status { padding: 0 16px; }
+  .sales-status__inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 18px; }
+  .hero h1 { font-size: 1.5rem; }
+}
+
+@media (min-width: 1200px) {
+  .hero-photo { min-height: 500px; }
+}

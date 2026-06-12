@@ -1,0 +1,8 @@
+# 旧サイト一式（参照用・公開しない）
+_old/
+
+# OS / エディタの生成物
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
