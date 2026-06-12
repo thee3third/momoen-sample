@@ -83,9 +83,10 @@ VS Code をお使いの場合は拡張機能「Live Server」でも確認でき�
 4. **Build and deployment** の Source を「Deploy from a branch」にし、
    Branch を `main` / フォルダを `/ (root)` に設定して **Save**。
 5. 数十秒〜数分後、`https://<ユーザー名>.github.io/momoen-sample/` で公開されます。
+   （このサンプルの公開URL：https://thee3third.github.io/momoen-sample/ ）
 
 ### 公開時の差し替えチェック
-- [ ] `<head>` 内の `canonical` / OGP の URL を実際の公開URLに変更（現在は `example.github.io/...`）
+- [x] `<head>` 内の `canonical` / OGP の URL を実際の公開URLに変更（`thee3third.github.io/momoen-sample/` 済み）
 - [ ] 地図 iframe（`access.html` / `index.html`）を実際の住所の埋め込みURLに差し替え
 - [ ] プレースホルダー写真（`.ph`）を実写に差し替え（→ `撮影リスト.md`）
 - [ ] OGP画像 `images/ogp.jpg` を用意
